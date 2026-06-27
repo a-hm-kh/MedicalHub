@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المجتمع الطبي المتقدم | Medical Hub</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Project Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-gray-800 antialiased font-sans">
+
+    <!-- ══════════════════════════════════════
+         NAVBAR
+    ══════════════════════════════════════ -->
+    <nav class="bg-white/80 backdrop-blur-xl sticky top-4 z-40 shadow-lg rounded-full mx-4 px-6 py-3 flex justify-between items-center border border-white/50">
+        <div class="flex items-center gap-4">
+            <button onclick="toggleSidebar()" class="w-10 h-10 bg-primary/10 text-primary rounded-full hover:bg-primary hover:text-white transition-all shadow-sm flex items-center justify-center">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="text-xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary flex items-center gap-2">
+                <i class="fas fa-laptop-medical text-primary"></i>
+                <span id="logoText">ميديكال هب</span>
+            </h1>
+        </div>
+        <div class="flex gap-1 bg-gray-100 p-1 rounded-full shadow-inner">
+            <button onclick="changeLang('ar')" id="btn-ar" class="px-4 py-1.5 rounded-full bg-primary text-white text-sm font-bold shadow-md transition-all">AR</button>
+            <button onclick="changeLang('en')" id="btn-en" class="px-4 py-1.5 rounded-full text-gray-500 hover:text-primary text-sm font-bold transition-all">EN</button>
+            <button onclick="changeLang('de')" id="btn-de" class="px-4 py-1.5 rounded-full text-gray-500 hover:text-primary text-sm font-bold transition-all">DE</button>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+         SIDEBAR OVERLAY + SIDEBAR
+    ══════════════════════════════════════ -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="fixed top-0 right-0 h-full w-80 bg-white/95 backdrop-blur-xl shadow-2xl z-50 transform translate-x-full rounded-l-5xl p-8 flex flex-col transition-transform duration-500 border-l border-white/50">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-2xl font-black text-primary" id="menuTitle">القائمة الرئيسية</h2>
+            <button onclick="toggleSidebar()" class="w-10 h-10 bg-red-50 text-red-500 rounded-full hover:bg-red-500 hover:text-white transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-5">
+            <button onclick="openInfoModal('about')" class="w-full text-right p-4 rounded-3xl bg-primary/5 text-primary font-bold hover:bg-primary hover:text-white transition-all flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary group-hover:text-primary shadow-sm">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span id="menuAbout">عن المجمع الطبي</span>
+            </button>
+            <button onclick="openInfoModal('privacy')" class="w-full text-right p-4 rounded-3xl bg-primary/5 text-primary font-bold hover:bg-primary hover:text-white transition-all flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary group-hover:text-primary shadow-sm">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <span id="menuPrivacy">سياسة الخصوصية</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- ══════════════════════════════════════
+         HERO SECTION
+    ══════════════════════════════════════ -->
+    <header class="relative mx-4 mt-6 bg-gradient-to-br from-primary via-secondary to-teal-900 rounded-[3rem] overflow-hidden shadow-2xl text-center py-24 md:py-32 flex flex-col items-center justify-center z-10 border-4 border-white">
+        <!-- Floating decorative icons -->
+        <i class="fas fa-pills       absolute text-white/10 text-7xl top-10 right-20 float-slow"></i>
+        <i class="fas fa-stethoscope absolute text-white/10 text-9xl bottom-10 left-10 float-med"></i>
+        <i class="fas fa-heartbeat   absolute text-white/10 text-6xl top-20 left-1/4 float-fast"></i>
+        <i class="fas fa-dna         absolute text-white/10 text-8xl bottom-20 right-1/4 float-slow"></i>
+
+        <div class="relative z-20 px-4 max-w-4xl zoom-in-up">
+            <span class="inline-block py-1 px-4 rounded-full bg-white/20 text-white backdrop-blur-md mb-6 font-semibold border border-white/30" id="heroBadge">
+                🌟 الرعاية الصحية الأفضل
+            </span>
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-lg" id="heroTitle">
+                نخبة الطب الحديث
+            </h1>
+            <p class="text-xl text-teal-100 mb-10 max-w-2xl mx-auto font-semibold drop-shadow-md" id="heroSub">
+                اكتشف أفضل الأطباء، اقرأ التقييمات، واحجز موعدك في ثوانٍ معدودة بتجربة رقمية فريدة.
+            </p>
+        </div>
+
+        <!-- Wave Divider -->
+        <svg class="absolute bottom-0 w-full h-16 md:h-24 text-lightBg" preserveAspectRatio="none" viewBox="0 0 1440 320" fill="currentColor">
+            <path d="M0,160L48,165.3C96,171,192,181,288,160C384,139,480,85,576,96C672,107,768,181,864,197.3C960,213,1056,171,1152,149.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         DOCTORS GRID
+    ══════════════════════════════════════ -->
+    <main class="container mx-auto px-4 py-16">
+        <div class="flex items-center gap-4 mb-12 zoom-in-up" style="animation-delay: 0.2s;">
+            <div class="h-1 bg-primary flex-1 rounded-full opacity-20"></div>
+            <h2 class="text-3xl font-black text-primary" id="sectionTitle">
+                <i class="fas fa-user-md text-accent mr-2 ml-2"></i> الطاقم الطبي
+            </h2>
+            <div class="h-1 bg-primary flex-1 rounded-full opacity-20"></div>
+        </div>
+
+        <div id="doctorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+    </main>
+
+    <!-- ══════════════════════════════════════
+         DOCTOR DETAIL MODAL
+    ══════════════════════════════════════ -->
+    <div id="doctorModal" class="fixed inset-0 bg-black/50 backdrop-blur-md z-50 hidden opacity-0 flex items-center justify-center p-2 md:p-4 transition-all duration-300">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-6xl max-h-[95vh] overflow-hidden flex flex-col md:flex-row transform scale-95 transition-transform duration-500" id="modalContent">
+
+            <!-- Left Panel -->
+            <div class="bg-gradient-to-b from-primary to-teal-900 p-8 md:w-1/3 flex flex-col items-center text-center relative overflow-hidden text-white">
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+                <img id="modalImg" src="" class="w-36 h-36 rounded-full object-cover border-4 border-white/50 shadow-2xl mb-6 relative z-10">
+                <h3 id="modalName" class="text-3xl font-black mb-2 relative z-10"></h3>
+                <span id="modalSpec" class="bg-accent text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg mb-4 relative z-10"></span>
+                <p id="modalLoc" class="text-teal-100 mb-6 flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt"></i> <span></span>
+                </p>
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 text-sm leading-relaxed text-right relative z-10" id="modalBio"></div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="p-6 md:p-10 md:w-2/3 flex flex-col gap-8 overflow-y-auto bg-slate-50">
+
+                <!-- Booking Form -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h4 class="text-2xl font-black text-primary mb-6 border-b border-gray-100 pb-4">
+                        <i class="far fa-calendar-check text-accent"></i>
+                        <span id="bookTitle">حجز موعد إلكتروني</span>
+                    </h4>
+                    <form id="bookingForm" class="space-y-4" onsubmit="handleBooking(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="patientName"  required placeholder="الاسم الكامل" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+                            <input type="tel"  id="patientPhone" required placeholder="رقم الهاتف"   class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="date" id="bookDate" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-gray-500">
+                            <input type="time" id="bookTime" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all text-gray-500">
+                        </div>
+                        <button type="submit" class="w-full p-4 bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/30 text-white text-lg font-black rounded-2xl transition-all transform hover:-translate-y-1" id="btnBook">
+                            تأكيد الحجز فوراً
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h4 class="text-2xl font-black text-primary mb-6 border-b border-gray-100 pb-4">
+                        <i class="far fa-comments text-accent"></i>
+                        <span id="commentTitle">سجل التقييمات</span>
+                    </h4>
+                    <div class="flex gap-3 mb-8">
+                        <input type="text" id="newCommentInput" placeholder="اكتب تجربتك مع الطبيب..." class="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-primary transition-all">
+                        <button onclick="addComment()" class="bg-primary text-white px-6 rounded-2xl hover:bg-secondary transition-all shadow-md">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="commentsList" class="space-y-4 max-h-60 overflow-y-auto pr-2"></div>
+                </div>
+
+                <button onclick="closeDoctorModal()" class="w-full p-4 bg-gray-200 text-gray-700 font-bold rounded-2xl hover:bg-gray-300 transition-all" id="btnCloseDoc">
+                    رجوع للصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BOOKING RECEIPT MODAL
+    ══════════════════════════════════════ -->
+    <div id="receiptModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden opacity-0 flex items-center justify-center p-4 transition-all">
+        <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-md p-8 transform scale-90 transition-transform" id="receiptContent">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl shadow-inner animate-pulse">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="text-2xl font-black text-gray-800" id="receiptSuccessTitle">تم تأكيد الحجز بنجاح!</h3>
+                <p class="text-gray-500 mt-2 text-sm" id="receiptSub">يرجى الاحتفاظ بهذه البيانات لإبرازها عند الحضور.</p>
+            </div>
+
+            <div class="bg-slate-50 p-6 rounded-2xl border border-dashed border-gray-300 space-y-4 mb-6 relative">
+                <div class="absolute -left-3 top-1/2 w-6 h-6 bg-white rounded-full border-r border-gray-300 no-print"></div>
+                <div class="absolute -right-3 top-1/2 w-6 h-6 bg-white rounded-full border-l border-gray-300 no-print"></div>
+
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500 text-sm font-bold" id="lblRDoc">الطبيب:</span>
+                    <span class="font-black text-primary" id="recDocName"></span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500 text-sm font-bold" id="lblRPat">المريض:</span>
+                    <span class="font-bold text-gray-800" id="recPatName"></span>
+                </div>
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500 text-sm font-bold" id="lblRPhone">الهاتف:</span>
+                    <span class="font-bold text-gray-800" id="recPatPhone" dir="ltr"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500 text-sm font-bold" id="lblRDate">الموعد:</span>
+                    <span class="font-bold text-accent" id="recDateTime"></span>
+                </div>
+            </div>
+
+            <div class="flex gap-4 no-print">
+                <button onclick="window.print()" class="flex-1 bg-gray-800 text-white p-3 rounded-xl font-bold hover:bg-gray-900 transition-all flex justify-center items-center gap-2">
+                    <span id="btnPrint"><i class="fas fa-print"></i> طباعة / حفظ</span>
+                </button>
+                <button onclick="closeReceipt()" class="flex-1 bg-gray-200 text-gray-700 p-3 rounded-xl font-bold hover:bg-gray-300 transition-all" id="btnRecClose">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         INFO MODAL (About / Privacy)
+    ══════════════════════════════════════ -->
+    <div id="infoModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden opacity-0 flex items-center justify-center p-4 transition-all">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl p-8 transform scale-90 transition-transform shadow-2xl relative" id="infoContent">
+            <button onclick="closeInfoModal()" class="absolute top-6 right-6 w-10 h-10 bg-gray-100 rounded-full text-gray-500 hover:bg-red-100 hover:text-red-500 transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-6">
+                <div class="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center text-3xl" id="infoIcon">
+                    <i class="fas fa-info"></i>
+                </div>
+                <h3 class="text-3xl font-black text-gray-800" id="infoModalTitle">العنوان</h3>
+            </div>
+            <div class="text-gray-600 leading-loose text-lg" id="infoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCRIPTS  (tailwind config must load
+         before any Tailwind classes are used)
+    ══════════════════════════════════════ -->
+    <script src="script.js"></script>
+</body>
+</html>
